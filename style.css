@@ -52,12 +52,3 @@ h1 {
   background: #111;
   color: #fafafa;
 }
-
-/* 보고서 링크 */
-.report-link {
-  margin-top: 32px;
-}
-
-.report-link a {
-  color: #111;
-}
