@@ -7,9 +7,6 @@ permalink: /README.html
 
 2026-2 정보문화기술입문 p5.js 개인 과제 모음
 
-- 홈페이지: https://skykwon740.github.io/iict-archive/
-- 보고서 페이지: https://skykwon740.github.io/iict-archive/README.html
-
 | 번호 | 과제 | 제목 | 실행 |
 |---|---|---|---|
 | 1 | Photo | 침대 위의 인형들 | [열기](https://skykwon740.github.io/iict-archive/assignment1/) |
