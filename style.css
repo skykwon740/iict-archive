@@ -3,6 +3,7 @@
   --blue: rgb(0, 0, 255);
   --ink: #11111a;
   --paper: #f6f6f3;
+  --edge: clamp(18px, 3vw, 48px);
 }
 
 /* 여백과 크기를 예측하기 쉽게 설정 */
@@ -16,82 +17,78 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Apple SD Gothic Neo", "Noto Sans KR", monospace;
-  font-size: 16px;
   line-height: 1.8;
 }
 
-/* 첫 화면 전체와 위·좌우 여백 */
+/* 첫 화면: 제목 줄 + 화면 높이를 채우는 파란 영역 */
 .site-header {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   width: 95%;
-  margin: clamp(18px, 3vw, 48px) auto 0;
+  margin: 0 auto;
+  padding-top: var(--edge);
 }
 
-/* 위 여백: 왼쪽 소개와 오른쪽 제목을 한 줄에 배치 */
+/* 위 제목 줄: 왼쪽 소개, 오른쪽 제목 (좁으면 자동 줄바꿈) */
 .intro-heading {
-  min-height: 30px;
-}
-
-/* 왼쪽 위 한 줄 소개 */
-.intro {
-  float: left;
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 24px;
+  margin-bottom: 18px;
   color: var(--blue);
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
 }
 
-/* 오른쪽 위 페이지 제목 */
+/* 소개와 제목은 같은 크기의 파란 글자 */
+.intro,
 h1 {
   margin: 0;
-  color: var(--blue);
   font-size: 1rem;
   font-weight: 500;
-  letter-spacing: -0.03em;
-  text-align: right;
 }
 
-/* 제목 줄 아래를 채우는 반응형 파란 영역 */
+/* 남은 높이를 모두 채우는 파란 영역과 아래쪽 화살표 */
 .hero-panel {
-  position: relative;
-  min-height: calc(100svh - clamp(18px, 3vw, 48px) - 48px);
-  margin-top: 18px;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(28px, 5vw, 56px);
   background: var(--blue);
 }
 
-/* 파란 영역 안의 스크롤 안내 화살표 */
 .hero-panel::after {
   content: "↓";
-  position: absolute;
-  right: 50%;
-  bottom: clamp(28px, 5vw, 56px);
   color: white;
   font-size: 1.35rem;
-  font-weight: 500;
 }
 
-/* 첫 화면 다음의 과제 목록 영역 */
+/* 과제 목록 영역의 너비와 위아래 여백 */
 .container {
   width: min(92%, 960px);
   margin: 0 auto;
   padding: 64px 0 70px;
 }
 
-/* 과제 목록의 기본 점과 들여쓰기 제거 */
+/* 과제 카드 격자: 넓은 화면은 2열, 칸이 360px보다 좁아지면 1열 */
 .work-list {
-  margin: 0 -8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 40px 16px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0;
 }
 
-/* Flexbox/Grid 없이 인라인 블록으로 만든 과제 카드 2열 */
-.work-item {
-  display: inline-block;
-  width: calc(50% - 16px);
-  margin: 0 8px 40px;
-  vertical-align: top;
-  font-size: 1rem;
+/* 과제 링크: 썸네일과 제목을 한 덩어리로 묶고 파란 밑줄 표시 */
+.work-item a {
+  display: block;
+  color: var(--blue);
+  font-weight: 700;
+  line-height: 1.45;
+  text-underline-offset: 0.35em; /* 밑줄을 g 꼬리보다 아래에 두어 끊기지 않게 */
+  padding-bottom: 0.4em; /* 호버 배경·테두리가 밑줄까지 감싸도록 아래 공간 확보 */
 }
 
 /* 과제 썸네일: 파란 테두리 안에 같은 비율로 잘라 보여줌 */
@@ -103,17 +100,7 @@ h1 {
   border: 4px solid var(--blue);
   background: white;
   object-fit: cover;
-  object-position: center top;
-}
-
-/* 과제 링크: 썸네일과 제목을 한 덩어리로 묶고 파란 밑줄 표시 */
-.work-item a {
-  display: block;
-  color: var(--blue);
-  font-weight: 700;
-  line-height: 1.45;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  object-position: top;
 }
 
 /* 마우스·키보드로 카드를 선택했을 때 파란 배경으로 반전 */
@@ -123,33 +110,4 @@ h1 {
   background: var(--blue);
   outline: 2px solid var(--blue);
   outline-offset: 2px;
-}
-
-/* 휴대폰 폭에서는 위 제목을 두 줄로, 과제 카드를 1열로 표시 */
-@media (max-width: 560px) {
-  body {
-    font-size: 15px;
-  }
-
-  .intro {
-    float: none;
-  }
-
-  h1 {
-    text-align: left;
-  }
-
-  .container {
-    padding-top: 40px;
-  }
-
-  .work-item {
-    display: block;
-    width: auto;
-    margin-bottom: 32px;
-  }
-
-  .work-image {
-    aspect-ratio: 16 / 9;
-  }
 }
